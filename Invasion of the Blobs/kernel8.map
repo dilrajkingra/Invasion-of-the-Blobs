@@ -1,0 +1,161 @@
+
+Discarded input sections
+
+ .comment       0x0000000000000000       0x2f build/main.o
+ .comment       0x0000000000000000       0x2f build/mbox.o
+ .comment       0x0000000000000000       0x2f build/ssp.o
+ .comment       0x0000000000000000       0x2f build/uart.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/start.o
+LOAD build/main.o
+LOAD build/mbox.o
+LOAD build/ssp.o
+LOAD build/uart.o
+                0x0000000000080000                . = 0x80000
+
+.text           0x0000000000080000      0xf80
+ *(.text.boot)
+ .text.boot     0x0000000000080000       0x50 build/start.o
+                0x0000000000080000                _start
+ *(.text .text.* .gnu.linkonce.t*)
+ .text          0x0000000000080050        0x0 build/start.o
+ .text          0x0000000000080050      0xb5c build/main.o
+                0x0000000000080050                getSystemTimerCounter
+                0x00000000000800d8                delay
+                0x0000000000080134                xtoa
+                0x00000000000802b4                itoc
+                0x0000000000080464                initSPIPins
+                0x00000000000805f0                spiFrequency
+                0x0000000000080630                spiConfig
+                0x00000000000806a0                spiCESelect
+                0x0000000000080700                spiTransfer
+                0x0000000000080814                readRegisterMCP23S08
+                0x0000000000080850                writeRegisterMCP23S08
+                0x0000000000080894                mcp3008Convert
+                0x0000000000080904                main
+ .text          0x0000000000080bac       0xac build/mbox.o
+                0x0000000000080bac                mbox_call
+ .text          0x0000000000080c58       0x1c build/ssp.o
+                0x0000000000080c58                __stack_chk_fail
+ .text          0x0000000000080c74      0x30c build/uart.o
+                0x0000000000080c74                spin_for_cycles
+                0x0000000000080ca8                uart_init
+                0x0000000000080e14                uart_send
+                0x0000000000080e54                uart_getc
+                0x0000000000080ea4                uart_puts
+                0x0000000000080f00                uart_hex
+
+.iplt           0x0000000000080f80        0x0
+ .iplt          0x0000000000080f80        0x0 build/start.o
+
+.rodata         0x0000000000080f80       0xe2
+ *(.rodata .rodata.* .gnu.linkonce.r*)
+ .rodata        0x0000000000080f80       0xbb build/main.o
+ *fill*         0x000000000008103b        0x5 
+ .rodata        0x0000000000081040       0x22 build/ssp.o
+                [!provide]                        PROVIDE (_data = .)
+
+.rela.dyn       0x0000000000081068        0x0
+ .rela.iplt     0x0000000000081068        0x0 build/start.o
+ .rela.text.boot
+                0x0000000000081068        0x0 build/start.o
+
+.data           0x0000000000081062        0x0
+ *(.data .data.* .gnu.linkonce.d*)
+ .data          0x0000000000081062        0x0 build/start.o
+ .data          0x0000000000081062        0x0 build/main.o
+ .data          0x0000000000081062        0x0 build/mbox.o
+ .data          0x0000000000081062        0x0 build/ssp.o
+ .data          0x0000000000081062        0x0 build/uart.o
+
+.igot.plt       0x0000000000081068        0x0
+ .igot.plt      0x0000000000081068        0x0 build/start.o
+
+.bss            0x0000000000081070       0x90
+                0x0000000000081070                . = ALIGN (0x10)
+                0x0000000000081070                __bss_start = .
+ *(.bss .bss.*)
+ .bss           0x0000000000081070        0x0 build/start.o
+ .bss           0x0000000000081070        0x0 build/main.o
+ .bss           0x0000000000081070       0x90 build/mbox.o
+                0x0000000000081070                mbox
+ .bss           0x0000000000081100        0x0 build/ssp.o
+ .bss           0x0000000000081100        0x0 build/uart.o
+ *(COMMON)
+                0x0000000000081100                __bss_end = .
+                0x0000000000081100                _end = .
+
+/DISCARD/
+ *(.comment)
+ *(.gnu*)
+ *(.note*)
+ *(.eh_frame*)
+                0x0000000000000012                __bss_size = ((__bss_end - __bss_start) >> 0x3)
+OUTPUT(kernel8.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x89f
+ .debug_info    0x0000000000000000      0x5d4 build/main.o
+ .debug_info    0x00000000000005d4       0xba build/mbox.o
+ .debug_info    0x000000000000068e       0x68 build/ssp.o
+ .debug_info    0x00000000000006f6      0x1a9 build/uart.o
+
+.debug_abbrev   0x0000000000000000      0x3da
+ .debug_abbrev  0x0000000000000000      0x1bc build/main.o
+ .debug_abbrev  0x00000000000001bc       0x98 build/mbox.o
+ .debug_abbrev  0x0000000000000254       0x60 build/ssp.o
+ .debug_abbrev  0x00000000000002b4      0x126 build/uart.o
+
+.debug_aranges  0x0000000000000000       0xc0
+ .debug_aranges
+                0x0000000000000000       0x30 build/main.o
+ .debug_aranges
+                0x0000000000000030       0x30 build/mbox.o
+ .debug_aranges
+                0x0000000000000060       0x30 build/ssp.o
+ .debug_aranges
+                0x0000000000000090       0x30 build/uart.o
+
+.debug_line     0x0000000000000000      0x70e
+ .debug_line    0x0000000000000000      0x49e build/main.o
+ .debug_line    0x000000000000049e       0x9b build/mbox.o
+ .debug_line    0x0000000000000539       0x5c build/ssp.o
+ .debug_line    0x0000000000000595      0x179 build/uart.o
+
+.debug_str      0x0000000000000000      0x276
+ .debug_str     0x0000000000000000      0x21f build/main.o
+                                        0x258 (size before relaxing)
+ .debug_str     0x000000000000021f        0xf build/mbox.o
+                                         0x7e (size before relaxing)
+ .debug_str     0x000000000000022e       0x11 build/ssp.o
+                                         0x62 (size before relaxing)
+ .debug_str     0x000000000000023f       0x37 build/uart.o
+                                         0xc4 (size before relaxing)
+
+.debug_line_str
+                0x0000000000000000       0x8b
+ .debug_line_str
+                0x0000000000000000       0x5b build/main.o
+                                         0xa8 (size before relaxing)
+ .debug_line_str
+                0x000000000000005b        0xe build/mbox.o
+                                         0xa1 (size before relaxing)
+ .debug_line_str
+                0x0000000000000069        0xd build/ssp.o
+                                         0xa5 (size before relaxing)
+ .debug_line_str
+                0x0000000000000076       0x15 build/uart.o
+                                         0xa8 (size before relaxing)
+
+.debug_frame    0x0000000000000000      0x320
+ .debug_frame   0x0000000000000000      0x1d0 build/main.o
+ .debug_frame   0x00000000000001d0       0x30 build/mbox.o
+ .debug_frame   0x0000000000000200       0x30 build/ssp.o
+ .debug_frame   0x0000000000000230       0xf0 build/uart.o
